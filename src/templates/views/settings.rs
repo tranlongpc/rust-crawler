@@ -1,4 +1,4 @@
-use crate::{component::page, config::Config};
+use crate::{configs::Config, templates::components::page};
 use gpui_kit::{
     Context, Window,
     component::{ThemeMode, WindowExt, notification::Notification, radio::RadioGroup},

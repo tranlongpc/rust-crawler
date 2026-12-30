@@ -1,10 +1,10 @@
-//! Cửa sổ và các trang của app.
+//! Khung app: mở cửa sổ, thanh tiêu đề, sidebar.
 
-mod home;
-mod settings;
 mod shell;
+mod user_gate;
 
-use crate::config::Config;
+use self::user_gate::UserGate;
+use crate::{configs::Config, modules::users::Session};
 use gpui_kit::{
     App, Bounds, TitlebarOptions, WindowBounds, WindowOptions, component::TitleBar, prelude::*, px,
     size,
@@ -28,10 +28,13 @@ pub fn init(cx: &mut App) {
         }),
         ..TitleBar::window_options()
     };
-    let window = gpui_kit::open_window(options, cx, |_, cx| cx.new(shell::Shell::new));
+    let session = Session::restore();
+    let window = gpui_kit::open_window(options, cx, |window, cx| {
+        cx.new(|cx| UserGate::new(session, window, cx))
+    });
     cx.spawn(async move |cx| {
         if let Err(err) = window.await {
-            eprintln!("cannot open main window: {err:#}");
+            tracing::error!("cannot open main window: {err:#}");
             cx.update(|cx| cx.quit());
         }
     })
