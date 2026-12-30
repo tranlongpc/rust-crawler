@@ -1,0 +1,9 @@
+{
+  "theme": "light",
+  "window_width": 960.0,
+  "window_height": 640.0,
+  "account": {
+    "username": "admin",
+    "password": "admin"
+  }
+}
